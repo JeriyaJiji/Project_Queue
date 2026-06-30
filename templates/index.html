@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary text-center p-4 shadow-sm">
+            <h3>Next Estimated Wait</h3>
+            <h1 class="display-3">{{ wait_time }}</h1>
+            <p class="mb-0">Minutes</p>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm">
+            <h3 class="mb-3">Live OPD Queue Status</h3>
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Token ID</th>
+                        <th>Status</th>
+                        <th>Arrival</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in queue %}
+                    <tr class="{% if patient.priority %}table-danger fw-bold{% endif %}">
+                        <td>#{{ patient.token }}</td>
+                        <td>
+                            {% if patient.priority %}
+                                🚨 Urgent Priority Treatment
+                            {% else %}
+                                {% if loop.first %}⏳ In Consultation{% else %}Waiting{% endif %}
+                            {% endif %}
+                        </td>
+                        <td>{{ patient.arrival_time }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" class="text-center text-muted">The queue is currently empty.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

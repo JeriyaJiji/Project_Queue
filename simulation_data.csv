@@ -1,0 +1,5 @@
+department,active_doctors,avg_handling_time_mins
+OPD,3,12
+OPD,5,8
+OPD,2,18
+Emergency,2,15

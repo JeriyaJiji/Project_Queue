@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 shadow-sm">
+            <h4 class="mb-3">Patient Check-In</h4>
+            <form action="/add_patient" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Chief Complaint / Condition</label>
+                    <input type="text" name="condition" class="form-control" placeholder="e.g., Routine Checkup, Chest Pain" required>
+                </div>
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" name="emergency" id="emergencyCheck">
+                    <label class="form-check-label text-danger fw-bold" for="emergencyCheck">🚨 Mark as Emergency Case</label>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Issue Token & Update Queue</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm">
+            <h4 class="mb-3">Active Triage Console</h4>
+            <table class="table table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Token</th>
+                        <th>Name</th>
+                        <th>Condition</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in queue %}
+                    <tr class="{% if patient.priority %}table-danger{% endif %}">
+                        <td><strong>#{{ patient.token }}</strong></td>
+                        <td>{{ patient.name }}</td>
+                        <td>{{ patient.condition }}</td>
+                        <td>
+                            <a href="/complete_patient/{{ patient.token }}" class="btn btn-sm btn-outline-success">Check Out</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted">No active patients in triage.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
